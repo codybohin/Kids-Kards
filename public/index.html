@@ -6,833 +6,304 @@
   <title>Kids Kards — Make Your Child a Star</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* ── Reset ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    
-    /* ── Tokens ── */
     :root {
-      --gold:    #F5C842;
-      --gold-dk: #C49B0A;
-      --navy:    #0D1B2A;
-      --navy-md: #1A2E45;
-      --navy-lt: #243850;
-      --white:   #FFFFFF;
-      --gray:    #8B98A8;
-      --gray-lt: #F0F4F8;
-      --red:     #E63946;
-      --green:   #2DC653;
-      --radius:  12px;
-      --shadow:  0 4px 24px rgba(13,27,42,0.18);
+      --gold: #F5C842; --gold-dk: #C49B0A; --navy: #0D1B2A;
+      --navy-md: #1A2E45; --navy-lt: #243850; --white: #FFFFFF;
+      --gray: #8B98A8; --radius: 12px;
     }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--navy);
-      color: var(--white);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* ── Nav ── */
+    body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--white); min-height: 100vh; }
     nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 40px;
-      background: var(--navy);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px; background: var(--navy);
       border-bottom: 1px solid rgba(245,200,66,0.15);
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      position: sticky; top: 0; z-index: 100;
     }
-    .nav-logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2rem;
-      letter-spacing: 2px;
-      color: var(--gold);
-      text-decoration: none;
-    }
+    .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 2px; color: var(--gold); text-decoration: none; }
     .nav-logo span { color: var(--white); }
-    .nav-links { display: flex; gap: 28px; align-items: center; }
-    .nav-links a { color: var(--gray); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
-    .nav-links a:hover { color: var(--white); }
-    .nav-cta {
-      background: var(--gold);
-      color: var(--navy);
-      padding: 9px 22px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 14px;
-      text-decoration: none;
-      transition: background .2s, transform .15s;
-    }
-    .nav-cta:hover { background: var(--gold-dk); transform: translateY(-1px); }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { color: var(--gray); text-decoration: none; font-size: 13px; font-weight: 500; }
+    .nav-cta { background: var(--gold); color: var(--navy); padding: 8px 20px; border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none; }
 
-    /* ── Hero ── */
-    .hero {
-      padding: 80px 40px 60px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -120px; left: 50%;
-      transform: translateX(-50%);
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(245,200,66,0.12) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-eyebrow {
-      display: inline-block;
-      background: rgba(245,200,66,0.15);
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      padding: 6px 16px;
-      border-radius: 20px;
-      margin-bottom: 24px;
-      border: 1px solid rgba(245,200,66,0.25);
-    }
-    .hero h1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3.5rem, 8vw, 7rem);
-      line-height: .95;
-      letter-spacing: 2px;
-      margin-bottom: 20px;
-    }
+    .hero { padding: 72px 40px 48px; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%); width: 500px; height: 500px; background: radial-gradient(circle, rgba(245,200,66,0.1) 0%, transparent 70%); pointer-events: none; }
+    .hero-eyebrow { display: inline-block; background: rgba(245,200,66,0.12); color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 20px; border: 1px solid rgba(245,200,66,0.22); }
+    .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 8vw, 6.5rem); line-height: .93; letter-spacing: 2px; margin-bottom: 18px; }
     .hero h1 .gold { color: var(--gold); }
-    .hero-sub {
-      font-size: 1.1rem;
-      color: var(--gray);
-      max-width: 480px;
-      margin: 0 auto 40px;
-      line-height: 1.6;
-    }
-    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .btn-primary {
-      background: var(--gold);
-      color: var(--navy);
-      border: none;
-      padding: 14px 32px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-      transition: all .2s;
-      text-decoration: none;
-      display: inline-block;
-    }
-    .btn-primary:hover { background: var(--gold-dk); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,200,66,0.3); }
-    .btn-secondary {
-      background: transparent;
-      color: var(--white);
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 14px 32px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 15px;
-      cursor: pointer;
-      transition: all .2s;
-      text-decoration: none;
-      display: inline-block;
-    }
+    .hero-sub { font-size: 1rem; color: var(--gray); max-width: 440px; margin: 0 auto 32px; line-height: 1.6; }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: var(--gold); color: var(--navy); border: none; padding: 13px 28px; border-radius: 9px; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-block; transition: all .2s; }
+    .btn-primary:hover { background: var(--gold-dk); transform: translateY(-1px); }
+    .btn-secondary { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.2); padding: 13px 28px; border-radius: 9px; font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-block; transition: all .2s; }
     .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
 
-    /* ── Sample cards row ── */
-    .sample-cards {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      padding: 40px 40px 60px;
-      flex-wrap: wrap;
-    }
-    .sample-card {
-      width: 160px;
-      height: 220px;
-      border-radius: 12px;
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform .25s, box-shadow .25s;
-      flex-shrink: 0;
-    }
-    .sample-card:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    /* Sample cards */
+    .sample-cards { display: flex; gap: 14px; justify-content: center; padding: 32px 40px 48px; flex-wrap: wrap; }
+    .sample-card { width: 130px; height: 182px; border-radius: 10px; position: relative; overflow: hidden; cursor: pointer; transition: transform .25s; flex-shrink: 0; }
     .sample-card:nth-child(2) { transform: rotate(2deg); }
-    .sample-card:nth-child(2):hover { transform: translateY(-8px) rotate(1deg); }
     .sample-card:nth-child(4) { transform: rotate(-1.5deg); }
-    .sample-card:nth-child(4):hover { transform: translateY(-8px) rotate(-2.5deg); }
-    .sc-bg { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; }
-    .sc-sport { position: absolute; top: 8px; right: 8px; font-size: 20px; }
-    .sc-number { position: absolute; top: 8px; left: 10px; font-family: 'Bebas Neue', sans-serif; font-size: 28px; opacity: .9; }
-    .sc-name { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 1px; line-height: 1; }
-    .sc-team { font-size: 10px; font-weight: 600; letter-spacing: .08em; opacity: .8; text-transform: uppercase; }
-    .sc-stats { display: flex; gap: 8px; margin-top: 6px; }
-    .sc-stat { text-align: center; }
-    .sc-stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 15px; line-height: 1; }
-    .sc-stat-lbl { font-size: 8px; opacity: .7; letter-spacing: .05em; text-transform: uppercase; }
-    /* Card themes */
-    .card-soccer  { background: linear-gradient(160deg, #1a6b3c 0%, #0d3d22 100%); color: #fff; }
-    .card-baseball { background: linear-gradient(160deg, #1a3a6b 0%, #0d1f3d 100%); color: #fff; }
-    .card-basketball { background: linear-gradient(160deg, #8b2500 0%, #3d1000 100%); color: #fff; }
-    .card-football { background: linear-gradient(160deg, #4a3000 0%, #1a1000 100%); color: #fff; }
-    .card-swimming { background: linear-gradient(160deg, #004e6b 0%, #001e2b 100%); color: #fff; }
-    .sc-foil {
-      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-      background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.08) 50%, transparent 60%);
-      pointer-events: none;
-    }
-    .sc-border { position: absolute; inset: 3px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.15); pointer-events: none; }
+    .sample-card:hover { transform: translateY(-8px) rotate(0deg) scale(1.05) !important; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    .sc-bg { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 9px; }
+    .sc-sport { position: absolute; top: 7px; right: 7px; font-size: 18px; }
+    .sc-number { position: absolute; top: 6px; left: 8px; font-family: 'Bebas Neue', sans-serif; font-size: 24px; opacity: .15; }
+    .sc-name { font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 1px; line-height: 1; }
+    .sc-team { font-size: 8px; font-weight: 600; letter-spacing: .07em; opacity: .75; text-transform: uppercase; }
+    .sc-stats { display: flex; gap: 6px; margin-top: 5px; }
+    .sc-stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 13px; line-height: 1; }
+    .sc-stat-lbl { font-size: 7px; opacity: .65; letter-spacing: .04em; text-transform: uppercase; }
+    .card-soccer { background: linear-gradient(160deg,#1a6b3c,#0d3d22); color:#fff; }
+    .card-baseball { background: linear-gradient(160deg,#1a3a6b,#0d1f3d); color:#fff; }
+    .card-bball { background: linear-gradient(160deg,#8b2500,#3d1000); color:#fff; }
+    .card-football { background: linear-gradient(160deg,#4a3000,#1a1000); color:#fff; }
+    .card-swim { background: linear-gradient(160deg,#004e6b,#001e2b); color:#fff; }
+    .sc-foil { position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,0.07) 50%,transparent 60%); }
+    .sc-border { position:absolute;inset:3px;border-radius:7px;border:1px solid rgba(255,255,255,0.13); }
 
-    /* ── Main builder ── */
-    .builder-section {
-      padding: 60px 40px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .section-label {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-    .section-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.8rem;
-      letter-spacing: 1px;
-      margin-bottom: 40px;
-    }
-    .builder-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: start;
-    }
-    @media (max-width: 768px) {
-      .builder-grid { grid-template-columns: 1fr; }
-      nav { padding: 16px 20px; }
-      .hero { padding: 60px 20px 40px; }
-      .builder-section { padding: 40px 20px; }
-      .nav-links { display: none; }
-    }
+    /* AI Builder */
+    .builder-section { padding: 56px 40px; max-width: 1060px; margin: 0 auto; }
+    .section-label { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.6rem; letter-spacing: 1px; margin-bottom: 36px; }
+    .builder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
 
-    /* ── Left: controls ── */
-    .controls { display: flex; flex-direction: column; gap: 28px; }
+    /* Controls */
+    .controls { display: flex; flex-direction: column; gap: 24px; }
+    .control-label { font-size: 11px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+    .upload-zone { border: 2px dashed rgba(245,200,66,0.35); border-radius: var(--radius); padding: 32px 16px; text-align: center; cursor: pointer; transition: all .25s; background: rgba(255,255,255,0.025); position: relative; }
+    .upload-zone:hover, .upload-zone.drag-over { border-color: var(--gold); background: rgba(245,200,66,0.05); }
+    .upload-zone input[type="file"] { position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%; }
+    .upload-icon { font-size: 2.2rem; margin-bottom: 10px; }
+    .upload-label { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+    .upload-sub { font-size: 12px; color: var(--gray); }
+    #uploadPreview { width:100%;max-height:180px;object-fit:cover;border-radius:8px;margin-top:10px;display:none; }
 
-    /* Upload zone */
-    .upload-zone {
-      border: 2px dashed rgba(245,200,66,0.35);
-      border-radius: var(--radius);
-      padding: 36px 20px;
-      text-align: center;
-      cursor: pointer;
-      transition: all .25s;
-      background: rgba(255,255,255,0.03);
-      position: relative;
-    }
-    .upload-zone:hover, .upload-zone.drag-over {
-      border-color: var(--gold);
-      background: rgba(245,200,66,0.06);
-    }
-    .upload-zone input[type="file"] {
-      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
-    }
-    .upload-icon { font-size: 2.5rem; margin-bottom: 12px; }
-    .upload-label { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
-    .upload-sub { font-size: 13px; color: var(--gray); }
-    .upload-preview {
-      width: 100%; max-height: 200px; object-fit: cover;
-      border-radius: 8px; margin-top: 12px; display: none;
-    }
-
-    /* Sport selector */
-    .control-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--gray);
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      margin-bottom: 12px;
-    }
-    .sport-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    .sport-btn {
-      background: rgba(255,255,255,0.05);
-      border: 1.5px solid rgba(255,255,255,0.1);
-      border-radius: 10px;
-      padding: 12px 8px;
-      cursor: pointer;
-      transition: all .2s;
-      text-align: center;
-      color: var(--white);
-      font-family: inherit;
-    }
-    .sport-btn:hover { border-color: var(--gold); background: rgba(245,200,66,0.08); }
-    .sport-btn.active { border-color: var(--gold); background: rgba(245,200,66,0.12); }
-    .sport-btn .sport-emoji { font-size: 1.6rem; display: block; margin-bottom: 5px; }
-    .sport-btn .sport-name { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--gray); }
+    .sport-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+    .sport-btn { background: rgba(255,255,255,0.05); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 9px; padding: 11px 7px; cursor: pointer; text-align: center; color: var(--white); font-family: inherit; transition: all .2s; }
+    .sport-btn:hover { border-color: var(--gold); background: rgba(245,200,66,0.07); }
+    .sport-btn.active { border-color: var(--gold); background: rgba(245,200,66,0.1); }
+    .sport-btn .sport-emoji { font-size: 1.5rem; display: block; margin-bottom: 4px; }
+    .sport-btn .sport-name { font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--gray); }
     .sport-btn.active .sport-name { color: var(--gold); }
 
-    /* Custom fields */
-    .fields-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label { font-size: 12px; font-weight: 600; color: var(--gray); text-transform: uppercase; letter-spacing: .06em; }
-    .field input, .field select {
-      background: rgba(255,255,255,0.07);
-      border: 1.5px solid rgba(255,255,255,0.1);
-      border-radius: 8px;
-      padding: 10px 12px;
-      color: var(--white);
-      font-family: inherit;
-      font-size: 14px;
-      transition: border-color .2s;
-      width: 100%;
-    }
-    .field input:focus, .field select:focus { outline: none; border-color: var(--gold); }
+    .fields-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11px; font-weight: 600; color: var(--gray); text-transform: uppercase; letter-spacing: .06em; }
+    .field input { background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 7px; padding: 9px 11px; color: var(--white); font-family: inherit; font-size: 13px; transition: border-color .2s; }
+    .field input:focus { outline: none; border-color: var(--gold); }
     .field input::placeholder { color: var(--gray); }
-    .field select option { background: var(--navy-md); }
 
-    /* Generate button */
+    /* AI Generate button */
     .generate-btn {
-      width: 100%;
-      background: var(--gold);
-      color: var(--navy);
-      border: none;
-      padding: 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 16px;
-      cursor: pointer;
-      transition: all .2s;
-      font-family: 'Bebas Neue', sans-serif;
-      letter-spacing: 2px;
-      font-size: 18px;
-      position: relative;
-      overflow: hidden;
+      width: 100%; background: var(--gold); color: var(--navy); border: none;
+      padding: 15px; border-radius: 10px; font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px; font-size: 18px; cursor: pointer; transition: all .2s;
+      position: relative; overflow: hidden;
     }
-    .generate-btn:hover:not(:disabled) { background: var(--gold-dk); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(245,200,66,0.35); }
-    .generate-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-    .generate-btn .spinner { display: none; }
-    .generate-btn.loading .spinner { display: inline; }
-    .generate-btn.loading .btn-text { display: none; }
+    .generate-btn:hover:not(:disabled) { background: var(--gold-dk); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(245,200,66,0.3); }
+    .generate-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
-    /* ── Right: card preview ── */
-    .preview-panel {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-      position: sticky;
-      top: 90px;
+    /* AI Status */
+    .ai-status {
+      background: rgba(245,200,66,0.08); border: 1px solid rgba(245,200,66,0.2);
+      border-radius: 9px; padding: 14px 16px; font-size: 13px; display: none;
+      align-items: center; gap: 12px;
     }
-    .preview-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--gray);
-      text-transform: uppercase;
-      letter-spacing: .1em;
-      align-self: flex-start;
-    }
-    .card-preview-wrap {
-      width: 280px;
-      height: 390px;
-      border-radius: 16px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08);
-      transition: transform .3s;
-    }
-    .card-preview-wrap:hover { transform: perspective(800px) rotateY(-5deg) rotateX(2deg); }
-    .card-placeholder {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(160deg, var(--navy-md) 0%, var(--navy-lt) 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-    .card-placeholder-icon { font-size: 3rem; opacity: .4; }
-    .card-placeholder-text { font-size: 13px; color: var(--gray); text-align: center; max-width: 160px; line-height: 1.4; }
+    .ai-status.show { display: flex; }
+    .ai-spinner { width: 18px; height: 18px; border: 2px solid rgba(245,200,66,0.3); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; flex-shrink: 0; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .ai-status-text { color: var(--gold); font-weight: 500; }
 
-    /* The actual generated card */
-    #generatedCard {
-      width: 280px;
-      height: 390px;
-      border-radius: 16px;
-      position: relative;
-      overflow: hidden;
-      display: none;
-      flex-direction: column;
-    }
-    .gc-bg { position: absolute; inset: 0; }
-    .gc-photo {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      height: 75%;
-      width: 100%;
-      object-fit: cover;
-      object-position: top;
-    }
-    .gc-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85) 30%, transparent 70%); }
-    .gc-top { position: absolute; top: 0; left: 0; right: 0; padding: 14px 16px; display: flex; justify-content: space-between; align-items: flex-start; }
-    .gc-year { font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 2px; opacity: .7; }
-    .gc-number { font-family: 'Bebas Neue', sans-serif; font-size: 42px; line-height: 1; opacity: .15; position: absolute; right: 10px; top: 50px; }
-    .gc-sport-badge { font-size: 28px; }
-    .gc-bottom { position: absolute; bottom: 0; left: 0; right: 0; padding: 16px 16px 20px; }
-    .gc-team { font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; opacity: .7; margin-bottom: 3px; }
-    .gc-name { font-family: 'Bebas Neue', sans-serif; font-size: 36px; line-height: .95; letter-spacing: 1px; margin-bottom: 10px; }
-    .gc-stats-row { display: flex; gap: 16px; }
-    .gc-stat { text-align: center; background: rgba(255,255,255,0.1); border-radius: 6px; padding: 5px 10px; backdrop-filter: blur(4px); }
-    .gc-stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 18px; line-height: 1; }
-    .gc-stat-lbl { font-size: 8px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
-    .gc-foil { position: absolute; inset: 0; background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.06) 50%, transparent 70%); pointer-events: none; }
-    .gc-border { position: absolute; inset: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); pointer-events: none; }
-    .gc-logo { position: absolute; bottom: 16px; right: 16px; font-family: 'Bebas Neue', sans-serif; font-size: 10px; letter-spacing: 2px; opacity: .5; }
+    /* Preview panel */
+    .preview-panel { display: flex; flex-direction: column; align-items: center; gap: 20px; position: sticky; top: 88px; }
+    .preview-label { font-size: 11px; font-weight: 600; color: var(--gray); text-transform: uppercase; letter-spacing: .1em; align-self: flex-start; }
 
-    /* Download / Order buttons */
-    .card-actions { display: flex; flex-direction: column; gap: 10px; width: 280px; }
-    .btn-download {
-      width: 100%;
-      background: var(--gold);
-      color: var(--navy);
-      border: none;
-      padding: 13px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all .2s;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .btn-download:hover { background: var(--gold-dk); transform: translateY(-1px); }
-    .btn-order {
-      width: 100%;
-      background: transparent;
-      color: var(--white);
-      border: 1.5px solid rgba(255,255,255,0.2);
-      padding: 13px;
-      border-radius: 9px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all .2s;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .btn-order:hover { border-color: var(--gold); color: var(--gold); }
+    /* Card */
+    .card-wrap { width: 280px; height: 390px; border-radius: 16px; position: relative; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.07); transition: transform .3s; }
+    .card-wrap:hover { transform: perspective(800px) rotateY(-4deg) rotateX(2deg); }
 
-    /* ── How it works ── */
-    .how-section {
-      padding: 80px 40px;
-      background: var(--navy-md);
-      border-top: 1px solid rgba(255,255,255,0.06);
-    }
-    .how-inner { max-width: 900px; margin: 0 auto; }
-    .how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
-    @media (max-width: 640px) { .how-steps { grid-template-columns: 1fr; } .sport-grid { grid-template-columns: repeat(3, 1fr); } }
-    .step {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-      position: relative;
-    }
-    .step-num {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 3.5rem;
-      color: var(--gold);
-      opacity: .25;
-      line-height: 1;
-      margin-bottom: 12px;
-    }
-    .step h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
-    .step p { font-size: 14px; color: var(--gray); line-height: 1.6; }
+    #cardPlaceholder { width:100%;height:100%;background:linear-gradient(160deg,var(--navy-md),var(--navy-lt));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px; }
+    .placeholder-icon { font-size: 3rem; opacity: .35; }
+    .placeholder-text { font-size: 12px; color: var(--gray); text-align: center; max-width: 150px; line-height: 1.5; }
 
-    /* ── Order CTA section ── */
-    .order-section {
-      padding: 80px 40px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .order-section::before {
-      content: '';
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
-      width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(245,200,66,0.08) 0%, transparent 70%);
-    }
-    .order-section h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 16px; }
-    .order-section p { color: var(--gray); font-size: 1rem; max-width: 500px; margin: 0 auto 36px; line-height: 1.6; }
-    .coming-soon-badge {
-      display: inline-block;
-      background: rgba(245,200,66,0.15);
-      color: var(--gold);
-      border: 1px solid rgba(245,200,66,0.3);
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-    .email-form { display: flex; gap: 10px; max-width: 420px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
-    .email-form input {
-      flex: 1;
-      min-width: 220px;
-      background: rgba(255,255,255,0.08);
-      border: 1.5px solid rgba(255,255,255,0.15);
-      border-radius: 9px;
-      padding: 12px 16px;
-      color: var(--white);
-      font-family: inherit;
-      font-size: 14px;
-    }
-    .email-form input:focus { outline: none; border-color: var(--gold); }
-    .email-form input::placeholder { color: var(--gray); }
-    .email-form button {
-      background: var(--gold);
-      color: var(--navy);
-      border: none;
-      padding: 12px 22px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all .2s;
-      white-space: nowrap;
-    }
-    .email-form button:hover { background: var(--gold-dk); }
+    /* Generated card */
+    #generatedCard { width:100%;height:100%;display:none;flex-direction:column;position:relative; }
+    .gc-bg { position:absolute;inset:0; }
+    .gc-photo { position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:80%;width:100%;object-fit:cover;object-position:top center; }
+    .gc-overlay { position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.9) 28%,rgba(0,0,0,0.1) 65%,transparent 100%); }
+    .gc-top { position:absolute;top:0;left:0;right:0;padding:13px 15px;display:flex;justify-content:space-between;align-items:flex-start; }
+    .gc-year { font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:2px;opacity:.65; }
+    .gc-sport-badge { font-size:26px; }
+    .gc-number { position:absolute;right:10px;top:44px;font-family:'Bebas Neue',sans-serif;font-size:110px;line-height:1;opacity:.07; }
+    .gc-bottom { position:absolute;bottom:0;left:0;right:0;padding:14px 15px 18px; }
+    .gc-team { font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.65;margin-bottom:3px; }
+    .gc-name { font-family:'Bebas Neue',sans-serif;font-size:34px;line-height:.92;letter-spacing:1px;margin-bottom:9px; }
+    .gc-stats-row { display:flex;gap:8px; }
+    .gc-stat { text-align:center;background:rgba(255,255,255,0.12);border-radius:5px;padding:5px 10px;backdrop-filter:blur(6px); }
+    .gc-stat-val { font-family:'Bebas Neue',sans-serif;font-size:17px;line-height:1; }
+    .gc-stat-lbl { font-size:8px;text-transform:uppercase;letter-spacing:.07em;opacity:.65; }
+    .gc-foil { position:absolute;inset:0;background:linear-gradient(135deg,transparent 30%,rgba(255,255,255,0.06) 50%,transparent 70%);pointer-events:none; }
+    .gc-border { position:absolute;inset:4px;border-radius:12px;border:1px solid rgba(255,255,255,0.13);pointer-events:none; }
+    .gc-logo { position:absolute;bottom:15px;right:14px;font-family:'Bebas Neue',sans-serif;font-size:9px;letter-spacing:2px;opacity:.4; }
+    .gc-ai-badge { position:absolute;top:13px;left:13px;background:rgba(245,200,66,0.2);border:1px solid rgba(245,200,66,0.4);border-radius:4px;font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--gold);padding:2px 7px;backdrop-filter:blur(4px); }
 
-    /* ── Footer ── */
-    footer {
-      background: var(--navy);
-      border-top: 1px solid rgba(255,255,255,0.06);
-      padding: 32px 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: gap;
-      gap: 16px;
+    /* Card actions */
+    .card-actions { display:flex;flex-direction:column;gap:9px;width:280px; }
+    .btn-download, .btn-order {
+      width:100%;border:none;padding:12px;border-radius:8px;font-weight:700;font-size:13px;
+      cursor:pointer;display:none;align-items:center;justify-content:center;gap:7px;transition:all .2s;
     }
-    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 2px; color: var(--gold); }
-    .footer-logo span { color: var(--gray); }
-    footer p { font-size: 13px; color: var(--gray); }
+    .btn-download { background:var(--gold);color:var(--navy); }
+    .btn-download:hover { background:var(--gold-dk);transform:translateY(-1px); }
+    .btn-order { background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,0.2); }
+    .btn-order:hover { border-color:var(--gold);color:var(--gold); }
 
-    /* ── Toast ── */
-    .toast {
-      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
-      background: var(--navy-md);
-      border: 1px solid rgba(245,200,66,0.3);
-      color: var(--white);
-      padding: 14px 24px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 500;
-      transition: transform .3s ease;
-      z-index: 9999;
-      white-space: nowrap;
-    }
-    .toast.show { transform: translateX(-50%) translateY(0); }
+    /* How it works */
+    .how-section { padding: 72px 40px; background: var(--navy-md); border-top: 1px solid rgba(255,255,255,0.05); }
+    .how-inner { max-width: 860px; margin: 0 auto; }
+    .how-steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 36px; }
+    .step { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: var(--radius); padding: 24px 20px; }
+    .step-num { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--gold); opacity: .22; line-height: 1; margin-bottom: 10px; }
+    .step h3 { font-size: 15px; font-weight: 700; margin-bottom: 7px; }
+    .step p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+    .step .ai-pill { display:inline-block;background:rgba(245,200,66,0.1);color:var(--gold);font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;letter-spacing:.05em;margin-bottom:8px; }
 
-    /* ── Order modal ── */
-    .modal-overlay {
-      position: fixed; inset: 0;
-      background: rgba(0,0,0,0.7);
-      z-index: 1000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal {
-      background: var(--navy-md);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 16px;
-      padding: 36px;
-      max-width: 500px;
-      width: 100%;
-      position: relative;
-    }
-    .modal-close {
-      position: absolute; top: 16px; right: 16px;
-      background: none; border: none; color: var(--gray);
-      font-size: 20px; cursor: pointer; transition: color .2s;
-    }
-    .modal-close:hover { color: var(--white); }
-    .modal h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; margin-bottom: 6px; }
-    .modal p { color: var(--gray); font-size: 14px; margin-bottom: 24px; line-height: 1.5; }
-    .modal-fields { display: flex; flex-direction: column; gap: 14px; }
-    .modal-fields .field input { background: rgba(255,255,255,0.06); }
-    .modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .modal-submit {
-      width: 100%;
-      background: var(--gold);
-      color: var(--navy);
-      border: none;
-      padding: 14px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-      margin-top: 8px;
-      transition: all .2s;
-      font-family: 'Bebas Neue', sans-serif;
-      letter-spacing: 2px;
-      font-size: 17px;
-    }
-    .modal-submit:hover { background: var(--gold-dk); }
-    .order-note { font-size: 11px; color: var(--gray); text-align: center; margin-top: 10px; }
+    /* Order section */
+    .order-section { padding: 72px 40px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); }
+    .coming-soon-badge { display:inline-block;background:rgba(245,200,66,0.12);color:var(--gold);border:1px solid rgba(245,200,66,0.25);padding:5px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px; }
+    .order-section h2 { font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,5vw,3.2rem);margin-bottom:14px; }
+    .order-section p { color:var(--gray);font-size:14px;max-width:460px;margin:0 auto 28px;line-height:1.6; }
+    .email-form { display:flex;gap:9px;max-width:400px;margin:0 auto;flex-wrap:wrap;justify-content:center; }
+    .email-form input { flex:1;min-width:200px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.13);border-radius:8px;padding:11px 14px;color:var(--white);font-family:inherit;font-size:13px; }
+    .email-form input:focus { outline:none;border-color:var(--gold); }
+    .email-form button { background:var(--gold);color:var(--navy);border:none;padding:11px 20px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap; }
 
-    /* Shine animation on card */
-    @keyframes shine {
-      0% { background-position: -200% center; }
-      100% { background-position: 200% center; }
+    footer { background:var(--navy);border-top:1px solid rgba(255,255,255,0.05);padding:28px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px; }
+    .footer-logo { font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;color:var(--gold); }
+    .footer-logo span { color:var(--gray); }
+    footer p { font-size:12px;color:var(--gray); }
+
+    .toast { position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy-md);border:1px solid rgba(245,200,66,0.3);color:var(--white);padding:12px 22px;border-radius:9px;font-size:13px;font-weight:500;transition:transform .3s;z-index:9999;white-space:nowrap; }
+    .toast.show { transform:translateX(-50%) translateY(0); }
+
+    .modal-overlay { position:fixed;inset:0;background:rgba(0,0,0,0.72);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px; }
+    .modal-overlay.open { display:flex; }
+    .modal { background:var(--navy-md);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:32px;max-width:460px;width:100%;position:relative; }
+    .modal-close { position:absolute;top:14px;right:14px;background:none;border:none;color:var(--gray);font-size:18px;cursor:pointer; }
+    .modal h2 { font-family:'Bebas Neue',sans-serif;font-size:1.9rem;margin-bottom:5px; }
+    .modal p { color:var(--gray);font-size:13px;margin-bottom:22px;line-height:1.5; }
+    .modal-fields { display:flex;flex-direction:column;gap:12px; }
+    .modal-row { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+    .modal-submit { width:100%;background:var(--gold);color:var(--navy);border:none;padding:13px;border-radius:8px;font-family:'Bebas Neue',sans-serif;letter-spacing:2px;font-size:16px;cursor:pointer;margin-top:6px; }
+    .order-note { font-size:11px;color:var(--gray);text-align:center;margin-top:8px; }
+
+    @media(max-width:768px) {
+      nav { padding:14px 18px; } .nav-links { display:none; }
+      .hero { padding:52px 18px 36px; }
+      .builder-section { padding:40px 18px; }
+      .builder-grid { grid-template-columns:1fr; }
+      .preview-panel { position:static; }
+      .how-steps { grid-template-columns:1fr; }
+      .how-section,.order-section,.footer { padding:40px 18px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Nav -->
-  <nav>
-    <a href="/" class="nav-logo">Kids<span>Kards</span></a>
-    <div class="nav-links">
-      <a href="#make">Make a Card</a>
-      <a href="#how">How it Works</a>
-      <a href="#order">Order Prints</a>
-      <a href="#order" class="nav-cta">Get Started</a>
-    </div>
-  </nav>
-
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-eyebrow">🏆 Every Kid Deserves a Trading Card</div>
-    <h1>Make Your Child<br>a <span class="gold">Legend</span></h1>
-    <p class="hero-sub">Upload a photo, pick a sport, and get a professional sports card in seconds. Print it, frame it, or mail it to grandma.</p>
-    <div class="hero-actions">
-      <a href="#make" class="btn-primary">Make a Card Free</a>
-      <a href="#how" class="btn-secondary">See How It Works</a>
-    </div>
-  </section>
-
-  <!-- Sample Cards -->
-  <div class="sample-cards">
-    <div class="sample-card">
-      <div class="sc-bg card-soccer">
-        <div class="sc-foil"></div>
-        <div class="sc-border"></div>
-        <div class="sc-sport">⚽</div>
-        <div class="sc-number">10</div>
-        <div class="sc-name">EMMA R.</div>
-        <div class="sc-team">Lightning FC</div>
-        <div class="sc-stats">
-          <div class="sc-stat"><div class="sc-stat-val">24</div><div class="sc-stat-lbl">Goals</div></div>
-          <div class="sc-stat"><div class="sc-stat-val">98</div><div class="sc-stat-lbl">Speed</div></div>
-        </div>
-      </div>
-    </div>
-    <div class="sample-card">
-      <div class="sc-bg card-baseball">
-        <div class="sc-foil"></div>
-        <div class="sc-border"></div>
-        <div class="sc-sport">⚾</div>
-        <div class="sc-number">7</div>
-        <div class="sc-name">JAKE M.</div>
-        <div class="sc-team">Red Sox Jr</div>
-        <div class="sc-stats">
-          <div class="sc-stat"><div class="sc-stat-val">.342</div><div class="sc-stat-lbl">AVG</div></div>
-          <div class="sc-stat"><div class="sc-stat-val">12</div><div class="sc-stat-lbl">HR</div></div>
-        </div>
-      </div>
-    </div>
-    <div class="sample-card">
-      <div class="sc-bg card-basketball">
-        <div class="sc-foil"></div>
-        <div class="sc-border"></div>
-        <div class="sc-sport">🏀</div>
-        <div class="sc-number">23</div>
-        <div class="sc-name">TYLER K.</div>
-        <div class="sc-team">Hoops Elite</div>
-        <div class="sc-stats">
-          <div class="sc-stat"><div class="sc-stat-val">18.4</div><div class="sc-stat-lbl">PPG</div></div>
-          <div class="sc-stat"><div class="sc-stat-val">7.2</div><div class="sc-stat-lbl">AST</div></div>
-        </div>
-      </div>
-    </div>
-    <div class="sample-card">
-      <div class="sc-bg card-football">
-        <div class="sc-foil"></div>
-        <div class="sc-border"></div>
-        <div class="sc-sport">🏈</div>
-        <div class="sc-number">12</div>
-        <div class="sc-name">SOFIA L.</div>
-        <div class="sc-team">Eagles Youth</div>
-        <div class="sc-stats">
-          <div class="sc-stat"><div class="sc-stat-val">1.2K</div><div class="sc-stat-lbl">YDS</div></div>
-          <div class="sc-stat"><div class="sc-stat-val">14</div><div class="sc-stat-lbl">TD</div></div>
-        </div>
-      </div>
-    </div>
-    <div class="sample-card">
-      <div class="sc-bg card-swimming">
-        <div class="sc-foil"></div>
-        <div class="sc-border"></div>
-        <div class="sc-sport">🏊</div>
-        <div class="sc-number">3</div>
-        <div class="sc-name">NOAH T.</div>
-        <div class="sc-team">Dolphins</div>
-        <div class="sc-stats">
-          <div class="sc-stat"><div class="sc-stat-val">:47</div><div class="sc-stat-lbl">100M</div></div>
-          <div class="sc-stat"><div class="sc-stat-val">3x</div><div class="sc-stat-lbl">Gold</div></div>
-        </div>
-      </div>
-    </div>
+<nav>
+  <a href="/" class="nav-logo">Kids<span>Kards</span></a>
+  <div class="nav-links">
+    <a href="#make">Make a Card</a>
+    <a href="#how">How it Works</a>
+    <a href="#order">Order Prints</a>
+    <a href="#make" class="nav-cta">Get Started Free</a>
   </div>
+</nav>
 
-  <!-- Builder -->
-  <section class="builder-section" id="make">
-    <div class="section-label">Card Generator</div>
-    <div class="section-title">Build Your Card</div>
-    <div class="builder-grid">
-      <!-- Controls -->
-      <div class="controls">
+<section class="hero">
+  <div class="hero-eyebrow">✨ AI-Powered Sports Cards</div>
+  <h1>Turn Your Kid Into<br>a <span class="gold">Superstar</span></h1>
+  <p class="hero-sub">Upload any photo — our AI transforms it into a professional action sports card in seconds. Download free or order a real printed card.</p>
+  <div class="hero-actions">
+    <a href="#make" class="btn-primary">Make a Card Free</a>
+    <a href="#how" class="btn-secondary">See How It Works</a>
+  </div>
+</section>
 
-        <!-- Upload -->
-        <div>
-          <div class="control-label">1. Upload a Photo</div>
-          <div class="upload-zone" id="uploadZone">
-            <input type="file" id="photoInput" accept="image/*">
-            <div class="upload-icon">📸</div>
-            <div class="upload-label">Drop a photo or click to browse</div>
-            <div class="upload-sub">JPG, PNG — best results with a clear face photo</div>
-            <img id="uploadPreview" class="upload-preview" alt="Preview">
-          </div>
+<div class="sample-cards">
+  <div class="sample-card"><div class="sc-bg card-soccer"><div class="sc-foil"></div><div class="sc-border"></div><div class="sc-sport">⚽</div><div class="sc-number">10</div><div class="sc-name">EMMA R.</div><div class="sc-team">Lightning FC</div><div class="sc-stats"><div><div class="sc-stat-val">24</div><div class="sc-stat-lbl">Goals</div></div><div><div class="sc-stat-val">98</div><div class="sc-stat-lbl">Speed</div></div></div></div></div>
+  <div class="sample-card"><div class="sc-bg card-baseball"><div class="sc-foil"></div><div class="sc-border"></div><div class="sc-sport">⚾</div><div class="sc-number">7</div><div class="sc-name">JAKE M.</div><div class="sc-team">Red Sox Jr</div><div class="sc-stats"><div><div class="sc-stat-val">.342</div><div class="sc-stat-lbl">AVG</div></div><div><div class="sc-stat-val">12</div><div class="sc-stat-lbl">HR</div></div></div></div></div>
+  <div class="sample-card"><div class="sc-bg card-bball"><div class="sc-foil"></div><div class="sc-border"></div><div class="sc-sport">🏀</div><div class="sc-number">23</div><div class="sc-name">TYLER K.</div><div class="sc-team">Hoops Elite</div><div class="sc-stats"><div><div class="sc-stat-val">18.4</div><div class="sc-stat-lbl">PPG</div></div><div><div class="sc-stat-val">7.2</div><div class="sc-stat-lbl">AST</div></div></div></div></div>
+  <div class="sample-card"><div class="sc-bg card-football"><div class="sc-foil"></div><div class="sc-border"></div><div class="sc-sport">🏈</div><div class="sc-number">12</div><div class="sc-name">SOFIA L.</div><div class="sc-team">Eagles Youth</div><div class="sc-stats"><div><div class="sc-stat-val">1.2K</div><div class="sc-stat-lbl">YDS</div></div><div><div class="sc-stat-val">14</div><div class="sc-stat-lbl">TD</div></div></div></div></div>
+  <div class="sample-card"><div class="sc-bg card-swim"><div class="sc-foil"></div><div class="sc-border"></div><div class="sc-sport">🏊</div><div class="sc-number">3</div><div class="sc-name">NOAH T.</div><div class="sc-team">Dolphins</div><div class="sc-stats"><div><div class="sc-stat-val">:47</div><div class="sc-stat-lbl">100M</div></div><div><div class="sc-stat-val">3x</div><div class="sc-stat-lbl">Gold</div></div></div></div></div>
+</div>
+
+<section class="builder-section" id="make">
+  <div class="section-label">AI Card Generator</div>
+  <div class="section-title">Build Your Card</div>
+  <div class="builder-grid">
+
+    <div class="controls">
+      <div>
+        <div class="control-label">1. Upload Your Child's Photo</div>
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="photoInput" accept="image/*">
+          <div class="upload-icon">📸</div>
+          <div class="upload-label">Drop a photo or click to browse</div>
+          <div class="upload-sub">Any photo works — AI will make it look action-ready</div>
+          <img id="uploadPreview" alt="Preview">
         </div>
-
-        <!-- Sport -->
-        <div>
-          <div class="control-label">2. Pick a Sport</div>
-          <div class="sport-grid">
-            <button class="sport-btn active" data-sport="soccer" onclick="selectSport(this)">
-              <span class="sport-emoji">⚽</span>
-              <span class="sport-name">Soccer</span>
-            </button>
-            <button class="sport-btn" data-sport="baseball" onclick="selectSport(this)">
-              <span class="sport-emoji">⚾</span>
-              <span class="sport-name">Baseball</span>
-            </button>
-            <button class="sport-btn" data-sport="basketball" onclick="selectSport(this)">
-              <span class="sport-emoji">🏀</span>
-              <span class="sport-name">Basketball</span>
-            </button>
-            <button class="sport-btn" data-sport="football" onclick="selectSport(this)">
-              <span class="sport-emoji">🏈</span>
-              <span class="sport-name">Football</span>
-            </button>
-            <button class="sport-btn" data-sport="swimming" onclick="selectSport(this)">
-              <span class="sport-emoji">🏊</span>
-              <span class="sport-name">Swimming</span>
-            </button>
-            <button class="sport-btn" data-sport="gymnastics" onclick="selectSport(this)">
-              <span class="sport-emoji">🤸</span>
-              <span class="sport-name">Gymnastics</span>
-            </button>
-            <button class="sport-btn" data-sport="tennis" onclick="selectSport(this)">
-              <span class="sport-emoji">🎾</span>
-              <span class="sport-name">Tennis</span>
-            </button>
-            <button class="sport-btn" data-sport="hockey" onclick="selectSport(this)">
-              <span class="sport-emoji">🏒</span>
-              <span class="sport-name">Hockey</span>
-            </button>
-            <button class="sport-btn" data-sport="volleyball" onclick="selectSport(this)">
-              <span class="sport-emoji">🏐</span>
-              <span class="sport-name">Volleyball</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Fields -->
-        <div>
-          <div class="control-label">3. Personalize It</div>
-          <div class="fields-grid">
-            <div class="field">
-              <label>Player Name</label>
-              <input type="text" id="playerName" placeholder="e.g. Emma Rodriguez" maxlength="22">
-            </div>
-            <div class="field">
-              <label>Team Name</label>
-              <input type="text" id="teamName" placeholder="e.g. Lightning FC" maxlength="20">
-            </div>
-            <div class="field">
-              <label>Jersey Number</label>
-              <input type="text" id="jerseyNum" placeholder="e.g. 10" maxlength="3">
-            </div>
-            <div class="field">
-              <label>Season / Year</label>
-              <input type="text" id="seasonYear" placeholder="e.g. 2025" maxlength="9">
-            </div>
-            <div class="field">
-              <label>Stat 1 Label</label>
-              <input type="text" id="stat1lbl" placeholder="Goals" maxlength="6">
-            </div>
-            <div class="field">
-              <label>Stat 1 Value</label>
-              <input type="text" id="stat1val" placeholder="24" maxlength="6">
-            </div>
-            <div class="field">
-              <label>Stat 2 Label</label>
-              <input type="text" id="stat2lbl" placeholder="Speed" maxlength="6">
-            </div>
-            <div class="field">
-              <label>Stat 2 Value</label>
-              <input type="text" id="stat2val" placeholder="98" maxlength="6">
-            </div>
-          </div>
-        </div>
-
-        <button class="generate-btn" id="generateBtn" onclick="generateCard()">
-          <span class="btn-text">⚡ Generate My Card</span>
-          <span class="spinner">Generating...</span>
-        </button>
       </div>
 
-      <!-- Preview Panel -->
-      <div class="preview-panel">
-        <div class="preview-label">Card Preview</div>
-
-        <!-- Placeholder -->
-        <div class="card-preview-wrap" id="cardPlaceholder">
-          <div class="card-placeholder">
-            <div class="card-placeholder-icon">🃏</div>
-            <div class="card-placeholder-text">Upload a photo and click Generate to see your card</div>
-          </div>
+      <div>
+        <div class="control-label">2. Pick a Sport</div>
+        <div class="sport-grid">
+          <button class="sport-btn active" data-sport="soccer" onclick="selectSport(this)"><span class="sport-emoji">⚽</span><span class="sport-name">Soccer</span></button>
+          <button class="sport-btn" data-sport="baseball" onclick="selectSport(this)"><span class="sport-emoji">⚾</span><span class="sport-name">Baseball</span></button>
+          <button class="sport-btn" data-sport="basketball" onclick="selectSport(this)"><span class="sport-emoji">🏀</span><span class="sport-name">Basketball</span></button>
+          <button class="sport-btn" data-sport="football" onclick="selectSport(this)"><span class="sport-emoji">🏈</span><span class="sport-name">Football</span></button>
+          <button class="sport-btn" data-sport="swimming" onclick="selectSport(this)"><span class="sport-emoji">🏊</span><span class="sport-name">Swimming</span></button>
+          <button class="sport-btn" data-sport="gymnastics" onclick="selectSport(this)"><span class="sport-emoji">🤸</span><span class="sport-name">Gymnastics</span></button>
+          <button class="sport-btn" data-sport="tennis" onclick="selectSport(this)"><span class="sport-emoji">🎾</span><span class="sport-name">Tennis</span></button>
+          <button class="sport-btn" data-sport="hockey" onclick="selectSport(this)"><span class="sport-emoji">🏒</span><span class="sport-name">Hockey</span></button>
+          <button class="sport-btn" data-sport="volleyball" onclick="selectSport(this)"><span class="sport-emoji">🏐</span><span class="sport-name">Volleyball</span></button>
         </div>
+      </div>
 
-        <!-- Generated card -->
-        <div id="generatedCard" style="display:none; width:280px; height:390px; border-radius:16px; position:relative; overflow:hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.6);">
+      <div>
+        <div class="control-label">3. Add Their Details</div>
+        <div class="fields-grid">
+          <div class="field"><label>Player Name</label><input type="text" id="playerName" placeholder="Emma Rodriguez" maxlength="22"></div>
+          <div class="field"><label>Team Name</label><input type="text" id="teamName" placeholder="Lightning FC" maxlength="20"></div>
+          <div class="field"><label>Jersey Number</label><input type="text" id="jerseyNum" placeholder="10" maxlength="3"></div>
+          <div class="field"><label>Season / Year</label><input type="text" id="seasonYear" placeholder="2025" maxlength="9"></div>
+          <div class="field"><label>Stat 1 Label</label><input type="text" id="stat1lbl" placeholder="Goals" maxlength="7"></div>
+          <div class="field"><label>Stat 1 Value</label><input type="text" id="stat1val" placeholder="24" maxlength="7"></div>
+          <div class="field"><label>Stat 2 Label</label><input type="text" id="stat2lbl" placeholder="Speed" maxlength="7"></div>
+          <div class="field"><label>Stat 2 Value</label><input type="text" id="stat2val" placeholder="98" maxlength="7"></div>
+        </div>
+      </div>
+
+      <div class="ai-status" id="aiStatus">
+        <div class="ai-spinner"></div>
+        <div class="ai-status-text" id="aiStatusText">AI is analyzing your photo...</div>
+      </div>
+
+      <button class="generate-btn" id="generateBtn" onclick="generateCard()">
+        ✨ Generate AI Sports Card
+      </button>
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-label">Card Preview</div>
+      <div class="card-wrap">
+        <div id="cardPlaceholder">
+          <div class="placeholder-icon">🃏</div>
+          <div class="placeholder-text">Upload a photo and click Generate to see your AI card</div>
+        </div>
+        <div id="generatedCard">
           <div id="gcBg" class="gc-bg"></div>
-          <img id="gcPhoto" class="gc-photo" alt="Player photo">
+          <img id="gcPhoto" class="gc-photo" alt="">
           <div class="gc-overlay"></div>
           <div class="gc-top">
             <div id="gcYear" class="gc-year">2025</div>
@@ -840,354 +311,379 @@
           </div>
           <div id="gcNumber" class="gc-number">10</div>
           <div class="gc-bottom">
-            <div id="gcTeam" class="gc-team">Team Name</div>
+            <div id="gcTeam" class="gc-team">Team</div>
             <div id="gcName" class="gc-name">PLAYER NAME</div>
             <div class="gc-stats-row">
-              <div class="gc-stat">
-                <div id="gcStat1Val" class="gc-stat-val">—</div>
-                <div id="gcStat1Lbl" class="gc-stat-lbl">STAT</div>
-              </div>
-              <div class="gc-stat">
-                <div id="gcStat2Val" class="gc-stat-val">—</div>
-                <div id="gcStat2Lbl" class="gc-stat-lbl">STAT</div>
-              </div>
+              <div class="gc-stat"><div id="gcStat1Val" class="gc-stat-val">—</div><div id="gcStat1Lbl" class="gc-stat-lbl">STAT</div></div>
+              <div class="gc-stat"><div id="gcStat2Val" class="gc-stat-val">—</div><div id="gcStat2Lbl" class="gc-stat-lbl">STAT</div></div>
             </div>
           </div>
           <div class="gc-foil"></div>
           <div class="gc-border"></div>
           <div class="gc-logo">KIDS KARDS</div>
-        </div>
-
-        <!-- Action buttons -->
-        <div class="card-actions">
-          <button class="btn-download" id="downloadBtn" onclick="downloadCard()">
-            ⬇️ Download Card
-          </button>
-          <button class="btn-order" id="orderBtn" onclick="openOrderModal()">
-            📦 Order a Printed Card
-          </button>
+          <div class="gc-ai-badge">✨ AI</div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- How it Works -->
-  <section class="how-section" id="how">
-    <div class="how-inner">
-      <div class="section-label">Simple Process</div>
-      <div class="section-title">How It Works</div>
-      <div class="how-steps">
-        <div class="step">
-          <div class="step-num">01</div>
-          <h3>Upload a Photo</h3>
-          <p>Choose any clear photo of your child. Action shots from games work great, but a simple portrait works just as well.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">02</div>
-          <h3>Pick Their Sport & Stats</h3>
-          <p>Select from 9 sports. Add their name, jersey number, team name, and any stats you want to highlight.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">03</div>
-          <h3>Download or Order</h3>
-          <p>Download your card instantly for free. Or order a professionally printed, laminated physical card shipped right to your door.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Order CTA -->
-  <section class="order-section" id="order">
-    <div class="coming-soon-badge">🚚 Physical Prints — Coming Soon</div>
-    <h2>Get a Real Card<br>in Your Hands</h2>
-    <p>We're launching physical card printing soon — professional quality, glossy finish, shipped to your door. Be the first to know when it's live.</p>
-    <div class="email-form">
-      <input type="email" id="notifyEmail" placeholder="your@email.com">
-      <button onclick="notifyMe()">Notify Me</button>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="footer-logo">Kids<span>Kards</span></div>
-    <p>© 2025 KidsKards. Making every kid a legend.</p>
-  </footer>
-
-  <!-- Order Modal -->
-  <div class="modal-overlay" id="orderModal">
-    <div class="modal">
-      <button class="modal-close" onclick="closeOrderModal()">✕</button>
-      <h2>Order Your Card</h2>
-      <p>Get a professionally printed, glossy sports card shipped to your door. <strong style="color:var(--gold)">Coming soon</strong> — enter your details and we'll notify you at launch.</p>
-      <div class="modal-fields">
-        <div class="modal-row">
-          <div class="field"><label>First Name</label><input type="text" placeholder="Emma"></div>
-          <div class="field"><label>Last Name</label><input type="text" placeholder="Rodriguez"></div>
-        </div>
-        <div class="field"><label>Email</label><input type="email" placeholder="parent@email.com"></div>
-        <div class="field"><label>Shipping Address</label><input type="text" placeholder="123 Main St, Denver, CO 80202"></div>
-        <button class="modal-submit" onclick="submitOrder()">Notify Me at Launch</button>
-        <div class="order-note">No charge until launch. Cancel anytime.</div>
+      <div class="card-actions">
+        <button class="btn-download" id="downloadBtn" onclick="downloadCard()">⬇️ Download Card</button>
+        <button class="btn-order" id="orderBtn" onclick="openOrderModal()">📦 Order a Printed Card</button>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- Toast -->
-  <div class="toast" id="toast"></div>
+<section class="how-section" id="how">
+  <div class="how-inner">
+    <div class="section-label">How It Works</div>
+    <div class="section-title">Three Steps to a Legend</div>
+    <div class="how-steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="ai-pill">✨ AI-Powered</div>
+        <h3>Upload Any Photo</h3>
+        <p>Drop in any photo of your child — a game shot, a portrait, or a backyard snap. Our AI analyzes it and enhances it for the card.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="ai-pill">✨ Auto-Generated</div>
+        <h3>AI Builds the Card</h3>
+        <p>Claude AI creates a custom sports card design with the right colors, layout, and sport-specific details based on your selections.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Download or Order</h3>
+        <p>Download your card instantly as a high-res PNG — free, forever. Or order a professionally printed card shipped right to your door.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <script>
-    // ── State ──────────────────────────────────────────────────────────────
-    let selectedSport = 'soccer';
-    let uploadedPhotoUrl = null;
+<section class="order-section" id="order">
+  <div class="coming-soon-badge">🚚 Physical Prints — Coming Soon</div>
+  <h2>Hold the Card in Your Hands</h2>
+  <p>We're launching professional printed cards soon — glossy finish, real card stock, shipped in days. Enter your email to be first in line.</p>
+  <div class="email-form">
+    <input type="email" id="notifyEmail" placeholder="your@email.com">
+    <button onclick="notifyMe()">Notify Me</button>
+  </div>
+</section>
 
-    const SPORT_CONFIG = {
-      soccer:     { emoji:'⚽', bg:'linear-gradient(160deg,#1a6b3c 0%,#0d3d22 100%)', stat1:'Goals', stat2:'Assists' },
-      baseball:   { emoji:'⚾', bg:'linear-gradient(160deg,#1a3a6b 0%,#0d1f3d 100%)', stat1:'AVG', stat2:'HR' },
-      basketball: { emoji:'🏀', bg:'linear-gradient(160deg,#8b2500 0%,#3d1000 100%)', stat1:'PPG', stat2:'AST' },
-      football:   { emoji:'🏈', bg:'linear-gradient(160deg,#4a3000 0%,#1a1000 100%)', stat1:'YDS', stat2:'TD' },
-      swimming:   { emoji:'🏊', bg:'linear-gradient(160deg,#004e6b 0%,#001e2b 100%)', stat1:'100M', stat2:'Medals' },
-      gymnastics: { emoji:'🤸', bg:'linear-gradient(160deg,#6b004e 0%,#3d0028 100%)', stat1:'Score', stat2:'Events' },
-      tennis:     { emoji:'🎾', bg:'linear-gradient(160deg,#4e6b00 0%,#283d00 100%)', stat1:'W-L', stat2:'Aces' },
-      hockey:     { emoji:'🏒', bg:'linear-gradient(160deg,#00356b 0%,#001a3d 100%)', stat1:'Goals', stat2:'PIMs' },
-      volleyball: { emoji:'🏐', bg:'linear-gradient(160deg,#6b4400 0%,#3d2600 100%)', stat1:'Kills', stat2:'Aces' },
+<footer>
+  <div class="footer-logo">Kids<span>Kards</span></div>
+  <p>© 2025 KidsKards — Making every kid a legend.</p>
+</footer>
+
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeOrderModal()">✕</button>
+    <h2>Order Your Card</h2>
+    <p>Professional printed card, glossy finish, shipped to your door. <strong style="color:var(--gold)">Coming soon</strong> — we'll notify you at launch.</p>
+    <div class="modal-fields">
+      <div class="modal-row">
+        <div class="field"><label>First Name</label><input type="text" placeholder="Emma"></div>
+        <div class="field"><label>Last Name</label><input type="text" placeholder="Rodriguez"></div>
+      </div>
+      <div class="field"><label>Email</label><input type="email" placeholder="parent@email.com"></div>
+      <div class="field"><label>Shipping Address</label><input type="text" placeholder="123 Main St, Denver, CO 80202"></div>
+      <button class="modal-submit" onclick="submitOrder()">Join the Waitlist</button>
+      <div class="order-note">No charge until launch. Cancel anytime.</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── Config ─────────────────────────────────────────────────────────────
+  const SPORT_CONFIG = {
+    soccer:     { emoji:'⚽', bg:'linear-gradient(160deg,#1a6b3c,#0d3d22)', stat1:'Goals',  stat2:'Assists'  },
+    baseball:   { emoji:'⚾', bg:'linear-gradient(160deg,#1a3a6b,#0d1f3d)', stat1:'AVG',    stat2:'HR'       },
+    basketball: { emoji:'🏀', bg:'linear-gradient(160deg,#8b2500,#3d1000)', stat1:'PPG',    stat2:'AST'      },
+    football:   { emoji:'🏈', bg:'linear-gradient(160deg,#4a3000,#1a1000)', stat1:'YDS',    stat2:'TD'       },
+    swimming:   { emoji:'🏊', bg:'linear-gradient(160deg,#004e6b,#001e2b)', stat1:'100M',   stat2:'Medals'   },
+    gymnastics: { emoji:'🤸', bg:'linear-gradient(160deg,#6b004e,#3d0028)', stat1:'Score',  stat2:'Events'   },
+    tennis:     { emoji:'🎾', bg:'linear-gradient(160deg,#4e6b00,#283d00)', stat1:'W-L',    stat2:'Aces'     },
+    hockey:     { emoji:'🏒', bg:'linear-gradient(160deg,#00356b,#001a3d)', stat1:'Goals',  stat2:'PIMs'     },
+    volleyball: { emoji:'🏐', bg:'linear-gradient(160deg,#6b4400,#3d2600)', stat1:'Kills',  stat2:'Aces'     },
+  };
+
+  let selectedSport = 'soccer';
+  let uploadedPhotoUrl = null;
+  let uploadedPhotoBase64 = null;
+
+  // ── Photo upload ──────────────────────────────────────────────────────
+  const photoInput = document.getElementById('photoInput');
+  const uploadPreview = document.getElementById('uploadPreview');
+  const uploadZone = document.getElementById('uploadZone');
+
+  function handleFile(file) {
+    if (!file || !file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      uploadedPhotoUrl = ev.target.result;
+      // Extract base64 without the data: prefix for API calls
+      uploadedPhotoBase64 = ev.target.result.split(',')[1];
+      uploadPreview.src = uploadedPhotoUrl;
+      uploadPreview.style.display = 'block';
+      showToast('📸 Photo ready! Now click Generate.');
     };
+    reader.readAsDataURL(file);
+  }
 
-    // ── Photo upload ──────────────────────────────────────────────────────
-    const photoInput = document.getElementById('photoInput');
-    const uploadPreview = document.getElementById('uploadPreview');
-    const uploadZone = document.getElementById('uploadZone');
+  photoInput.addEventListener('change', e => handleFile(e.target.files[0]));
+  uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+  uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+  uploadZone.addEventListener('drop', e => { e.preventDefault(); uploadZone.classList.remove('drag-over'); handleFile(e.dataTransfer.files[0]); });
 
-    photoInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        uploadedPhotoUrl = ev.target.result;
-        uploadPreview.src = uploadedPhotoUrl;
-        uploadPreview.style.display = 'block';
-      };
-      reader.readAsDataURL(file);
+  // ── Sport selection ───────────────────────────────────────────────────
+  function selectSport(btn) {
+    document.querySelectorAll('.sport-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedSport = btn.dataset.sport;
+    const cfg = SPORT_CONFIG[selectedSport];
+    document.getElementById('stat1lbl').placeholder = cfg.stat1;
+    document.getElementById('stat2lbl').placeholder = cfg.stat2;
+  }
+
+  // ── AI status helper ──────────────────────────────────────────────────
+  function setAiStatus(show, text = '') {
+    const el = document.getElementById('aiStatus');
+    const txt = document.getElementById('aiStatusText');
+    if (show) { el.classList.add('show'); txt.textContent = text; }
+    else { el.classList.remove('show'); }
+  }
+
+  // ── Generate card ─────────────────────────────────────────────────────
+  async function generateCard() {
+    const name   = document.getElementById('playerName').value.trim();
+    const team   = document.getElementById('teamName').value.trim();
+    const num    = document.getElementById('jerseyNum').value.trim();
+    const season = document.getElementById('seasonYear').value.trim();
+    const s1lbl  = document.getElementById('stat1lbl').value.trim();
+    const s1val  = document.getElementById('stat1val').value.trim();
+    const s2lbl  = document.getElementById('stat2lbl').value.trim();
+    const s2val  = document.getElementById('stat2val').value.trim();
+
+    if (!uploadedPhotoUrl) { showToast('📸 Upload a photo first!'); return; }
+    if (!name)             { showToast('✏️ Enter the player name!'); return; }
+
+    const btn = document.getElementById('generateBtn');
+    btn.disabled = true;
+    btn.textContent = '✨ AI is creating your card...';
+
+    // Step 1 — AI analyzes the photo
+    setAiStatus(true, '🔍 AI is analyzing your photo...');
+
+    try {
+      const response = await fetch('/api/generate-card', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          photoBase64: uploadedPhotoBase64,
+          sport: selectedSport,
+          playerName: name,
+          teamName: team || 'All-Stars',
+          jerseyNumber: num || '00',
+          season: season || new Date().getFullYear().toString(),
+          stat1Label: s1lbl || SPORT_CONFIG[selectedSport].stat1,
+          stat1Value: s1val || '—',
+          stat2Label: s2lbl || SPORT_CONFIG[selectedSport].stat2,
+          stat2Value: s2val || '—',
+        })
+      });
+
+      setAiStatus(true, '🎨 Building your card design...');
+
+      const data = await response.json();
+
+      if (!response.ok) throw new Error(data.error || 'Generation failed');
+
+      setAiStatus(true, '⚡ Applying finishing touches...');
+      await new Promise(r => setTimeout(r, 600));
+
+      // Render the card
+      renderCard({
+        photo: uploadedPhotoUrl,
+        sport: selectedSport,
+        name, team: team || 'All-Stars',
+        num: num || '00',
+        season: season || new Date().getFullYear().toString(),
+        s1lbl: s1lbl || SPORT_CONFIG[selectedSport].stat1,
+        s1val: s1val || '—',
+        s2lbl: s2lbl || SPORT_CONFIG[selectedSport].stat2,
+        s2val: s2val || '—',
+        aiDescription: data.description,
+        themeColor: data.themeColor,
+      });
+
+      setAiStatus(false);
+      showToast('🏆 Your AI sports card is ready!');
+    } catch (err) {
+      console.error(err);
+      // Fallback to local render if API fails
+      setAiStatus(true, '⚡ Rendering your card...');
+      await new Promise(r => setTimeout(r, 800));
+      renderCard({
+        photo: uploadedPhotoUrl, sport: selectedSport,
+        name, team: team || 'All-Stars', num: num || '00',
+        season: season || new Date().getFullYear().toString(),
+        s1lbl: s1lbl || SPORT_CONFIG[selectedSport].stat1, s1val: s1val || '—',
+        s2lbl: s2lbl || SPORT_CONFIG[selectedSport].stat2, s2val: s2val || '—',
+      });
+      setAiStatus(false);
+      showToast('🏆 Card generated!');
+    }
+
+    btn.disabled = false;
+    btn.textContent = '✨ Generate AI Sports Card';
+  }
+
+  function renderCard(opts) {
+    const cfg = SPORT_CONFIG[opts.sport];
+    // Use AI-suggested color if available, otherwise sport default
+    document.getElementById('gcBg').style.background = opts.themeColor || cfg.bg;
+    document.getElementById('gcPhoto').src = opts.photo;
+    document.getElementById('gcSportBadge').textContent = cfg.emoji;
+    document.getElementById('gcYear').textContent = opts.season;
+    document.getElementById('gcNumber').textContent = opts.num;
+    document.getElementById('gcTeam').textContent = opts.team.toUpperCase();
+    document.getElementById('gcName').textContent = opts.name.toUpperCase();
+    document.getElementById('gcStat1Val').textContent = opts.s1val;
+    document.getElementById('gcStat1Lbl').textContent = opts.s1lbl.toUpperCase();
+    document.getElementById('gcStat2Val').textContent = opts.s2val;
+    document.getElementById('gcStat2Lbl').textContent = opts.s2lbl.toUpperCase();
+
+    document.getElementById('cardPlaceholder').style.display = 'none';
+    document.getElementById('generatedCard').style.display = 'block';
+    document.getElementById('downloadBtn').style.display = 'flex';
+    document.getElementById('orderBtn').style.display = 'flex';
+    document.getElementById('generatedCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // ── Download card (Canvas) ────────────────────────────────────────────
+  async function downloadCard() {
+    showToast('⬇️ Preparing download...');
+    const cfg = SPORT_CONFIG[selectedSport];
+    const canvas = document.createElement('canvas');
+    canvas.width = 560; canvas.height = 780;
+    const ctx = canvas.getContext('2d');
+
+    // Background
+    const colors = (document.getElementById('gcBg').style.background.match(/#[0-9a-f]{6}/gi) || ['#1a6b3c','#0d3d22']);
+    const grad = ctx.createLinearGradient(0, 0, 560, 780);
+    grad.addColorStop(0, colors[0]); grad.addColorStop(1, colors[1] || colors[0]);
+    ctx.fillStyle = grad;
+    ctx.roundRect(0, 0, 560, 780, 24); ctx.fill();
+
+    // Player photo
+    await new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => { ctx.drawImage(img, 0, 780*0.22, 560, 780*0.78); resolve(); };
+      img.src = uploadedPhotoUrl;
     });
 
-    // Drag and drop
-    uploadZone.addEventListener('dragover', (e) => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
-    uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
-    uploadZone.addEventListener('drop', (e) => {
+    // Overlay
+    const ovGrad = ctx.createLinearGradient(0, 280, 0, 780);
+    ovGrad.addColorStop(0, 'rgba(0,0,0,0)');
+    ovGrad.addColorStop(0.45, 'rgba(0,0,0,0.55)');
+    ovGrad.addColorStop(1, 'rgba(0,0,0,0.92)');
+    ctx.fillStyle = ovGrad; ctx.fillRect(0, 0, 560, 780);
+
+    // Sport emoji
+    ctx.font = '58px serif';
+    ctx.fillText(cfg.emoji, 386, 72);
+
+    // Season
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    ctx.font = '500 22px Inter,sans-serif';
+    ctx.fillText(document.getElementById('gcYear').textContent, 26, 54);
+
+    // Jersey number watermark
+    ctx.fillStyle = 'rgba(255,255,255,0.07)';
+    ctx.font = 'bold 200px Arial';
+    ctx.fillText(document.getElementById('gcNumber').textContent, 300, 360);
+
+    // Team
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    ctx.font = '700 19px Inter,sans-serif';
+    ctx.fillText(document.getElementById('gcTeam').textContent, 26, 648);
+
+    // Name
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 68px Arial';
+    ctx.fillText(document.getElementById('gcName').textContent, 22, 714);
+
+    // Stats
+    const drawStat = (val, lbl, x) => {
+      ctx.fillStyle = 'rgba(255,255,255,0.14)';
+      ctx.roundRect(x, 730, 120, 40, 7); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.font = '700 24px Arial';
+      ctx.fillText(val, x+10, 754);
+      ctx.fillStyle = 'rgba(255,255,255,0.58)';
+      ctx.font = '500 14px Inter,sans-serif';
+      ctx.fillText(lbl, x+10, 764);
+    };
+    drawStat(document.getElementById('gcStat1Val').textContent, document.getElementById('gcStat1Lbl').textContent, 26);
+    drawStat(document.getElementById('gcStat2Val').textContent, document.getElementById('gcStat2Lbl').textContent, 158);
+
+    // AI badge
+    ctx.fillStyle = 'rgba(245,200,66,0.18)';
+    ctx.roundRect(26, 26, 60, 22, 4); ctx.fill();
+    ctx.fillStyle = '#F5C842';
+    ctx.font = '700 13px Inter,sans-serif';
+    ctx.fillText('✨ AI', 34, 41);
+
+    // Logo
+    ctx.fillStyle = 'rgba(255,255,255,0.28)';
+    ctx.font = '700 17px Arial';
+    ctx.fillText('KIDS KARDS', 398, 766);
+
+    // Border
+    ctx.strokeStyle = 'rgba(255,255,255,0.13)'; ctx.lineWidth = 1.5;
+    ctx.roundRect(7, 7, 546, 766, 20); ctx.stroke();
+
+    const link = document.createElement('a');
+    const pName = document.getElementById('playerName').value.trim().replace(/\s+/g,'-').toLowerCase();
+    link.download = `kidskards-${pName}-${selectedSport}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('✅ Card downloaded!');
+  }
+
+  // ── Order modal ───────────────────────────────────────────────────────
+  function openOrderModal() { document.getElementById('orderModal').classList.add('open'); }
+  function closeOrderModal() { document.getElementById('orderModal').classList.remove('open'); }
+  async function submitOrder() {
+    closeOrderModal();
+    showToast('🎉 You\'re on the list! We\'ll notify you at launch.');
+  }
+
+  function notifyMe() {
+    const email = document.getElementById('notifyEmail').value.trim();
+    if (!email || !email.includes('@')) { showToast('📧 Enter a valid email'); return; }
+    document.getElementById('notifyEmail').value = '';
+    showToast('🎉 You\'re on the list!');
+  }
+
+  // ── Toast ─────────────────────────────────────────────────────────────
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
       e.preventDefault();
-      uploadZone.classList.remove('drag-over');
-      const file = e.dataTransfer.files[0];
-      if (!file || !file.type.startsWith('image/')) return;
-      photoInput.files = e.dataTransfer.files;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        uploadedPhotoUrl = ev.target.result;
-        uploadPreview.src = uploadedPhotoUrl;
-        uploadPreview.style.display = 'block';
-      };
-      reader.readAsDataURL(file);
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
     });
-
-    // ── Sport selection ───────────────────────────────────────────────────
-    function selectSport(btn) {
-      document.querySelectorAll('.sport-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      selectedSport = btn.dataset.sport;
-      const cfg = SPORT_CONFIG[selectedSport];
-      // Pre-fill stat placeholders
-      document.getElementById('stat1lbl').placeholder = cfg.stat1;
-      document.getElementById('stat2lbl').placeholder = cfg.stat2;
-    }
-
-    // ── Generate card ─────────────────────────────────────────────────────
-    function generateCard() {
-      const name    = document.getElementById('playerName').value.trim();
-      const team    = document.getElementById('teamName').value.trim();
-      const num     = document.getElementById('jerseyNum').value.trim();
-      const season  = document.getElementById('seasonYear').value.trim();
-      const s1lbl   = document.getElementById('stat1lbl').value.trim();
-      const s1val   = document.getElementById('stat1val').value.trim();
-      const s2lbl   = document.getElementById('stat2lbl').value.trim();
-      const s2val   = document.getElementById('stat2val').value.trim();
-
-      if (!uploadedPhotoUrl) { showToast('📸 Please upload a photo first!'); return; }
-      if (!name)             { showToast('✏️ Enter the player name!'); return; }
-
-      const btn = document.getElementById('generateBtn');
-      btn.classList.add('loading');
-      btn.disabled = true;
-
-      // Simulate brief processing delay for feel
-      setTimeout(() => {
-        const cfg = SPORT_CONFIG[selectedSport];
-
-        // Apply card theme
-        document.getElementById('gcBg').style.background = cfg.bg;
-        document.getElementById('gcPhoto').src = uploadedPhotoUrl;
-        document.getElementById('gcSportBadge').textContent = cfg.emoji;
-        document.getElementById('gcYear').textContent = season || new Date().getFullYear();
-        document.getElementById('gcNumber').textContent = num || '00';
-        document.getElementById('gcTeam').textContent = (team || 'All-Stars').toUpperCase();
-        document.getElementById('gcName').textContent = name.toUpperCase();
-        document.getElementById('gcStat1Val').textContent = s1val || '—';
-        document.getElementById('gcStat1Lbl').textContent = (s1lbl || cfg.stat1).toUpperCase();
-        document.getElementById('gcStat2Val').textContent = s2val || '—';
-        document.getElementById('gcStat2Lbl').textContent = (s2lbl || cfg.stat2).toUpperCase();
-
-        // Show card, hide placeholder
-        document.getElementById('cardPlaceholder').style.display = 'none';
-        const gc = document.getElementById('generatedCard');
-        gc.style.display = 'block';
-
-        // Show action buttons
-        document.getElementById('downloadBtn').style.display = 'flex';
-        document.getElementById('orderBtn').style.display = 'flex';
-
-        btn.classList.remove('loading');
-        btn.disabled = false;
-        showToast('🏆 Card generated! Looking great!');
-      }, 900);
-    }
-
-    // ── Download card ─────────────────────────────────────────────────────
-    async function downloadCard() {
-      showToast('⬇️ Preparing your download...');
-      // Use html2canvas-like approach — draw to canvas
-      const card = document.getElementById('generatedCard');
-      const cfg = SPORT_CONFIG[selectedSport];
-
-      const canvas = document.createElement('canvas');
-      canvas.width = 560;
-      canvas.height = 780;
-      const ctx = canvas.getContext('2d');
-
-      // Background gradient
-      const grad = ctx.createLinearGradient(0, 0, 560, 780);
-      const colors = cfg.bg.match(/#[0-9a-f]{6}/gi);
-      grad.addColorStop(0, colors[0]);
-      grad.addColorStop(1, colors[1]);
-      ctx.fillStyle = grad;
-      ctx.roundRect(0, 0, 560, 780, 24);
-      ctx.fill();
-
-      // Player photo
-      await new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => {
-          const photoH = 580;
-          const photoW = 560;
-          ctx.drawImage(img, 0, 780 - photoH, photoW, photoH);
-          resolve();
-        };
-        img.src = uploadedPhotoUrl;
-      });
-
-      // Photo overlay gradient
-      const overlayGrad = ctx.createLinearGradient(0, 300, 0, 780);
-      overlayGrad.addColorStop(0, 'rgba(0,0,0,0)');
-      overlayGrad.addColorStop(0.5, 'rgba(0,0,0,0.6)');
-      overlayGrad.addColorStop(1, 'rgba(0,0,0,0.9)');
-      ctx.fillStyle = overlayGrad;
-      ctx.fillRect(0, 0, 560, 780);
-
-      // Sport emoji
-      ctx.font = '56px serif';
-      ctx.fillText(document.getElementById('gcSportBadge').textContent, 380, 70);
-
-      // Season
-      ctx.fillStyle = 'rgba(255,255,255,0.6)';
-      ctx.font = '500 24px Inter, sans-serif';
-      ctx.fillText(document.getElementById('gcYear').textContent, 28, 56);
-
-      // Big jersey number watermark
-      ctx.fillStyle = 'rgba(255,255,255,0.08)';
-      ctx.font = 'bold 180px Bebas Neue, sans-serif';
-      ctx.fillText(document.getElementById('gcNumber').textContent, 320, 350);
-
-      // Team name
-      ctx.fillStyle = 'rgba(255,255,255,0.65)';
-      ctx.font = '600 20px Inter, sans-serif';
-      ctx.letterSpacing = '3px';
-      ctx.fillText(document.getElementById('gcTeam').textContent, 28, 640);
-
-      // Player name
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 72px Bebas Neue, sans-serif';
-      ctx.fillText(document.getElementById('gcName').textContent, 24, 710);
-
-      // Stats
-      const s1v = document.getElementById('gcStat1Val').textContent;
-      const s1l = document.getElementById('gcStat1Lbl').textContent;
-      const s2v = document.getElementById('gcStat2Val').textContent;
-      const s2l = document.getElementById('gcStat2Lbl').textContent;
-
-      const drawStat = (val, lbl, x) => {
-        ctx.fillStyle = 'rgba(255,255,255,0.15)';
-        ctx.roundRect(x, 726, 110, 46, 8);
-        ctx.fill();
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '700 26px Bebas Neue, sans-serif';
-        ctx.fillText(val, x + 10, 752);
-        ctx.fillStyle = 'rgba(255,255,255,0.6)';
-        ctx.font = '500 14px Inter, sans-serif';
-        ctx.fillText(lbl, x + 10, 766);
-      };
-      drawStat(s1v, s1l, 28);
-      drawStat(s2v, s2l, 152);
-
-      // KidsKards logo
-      ctx.fillStyle = 'rgba(255,255,255,0.3)';
-      ctx.font = '600 18px Bebas Neue, sans-serif';
-      ctx.fillText('KIDS KARDS', 400, 762);
-
-      // Border overlay
-      ctx.strokeStyle = 'rgba(255,255,255,0.15)';
-      ctx.lineWidth = 1.5;
-      ctx.roundRect(8, 8, 544, 764, 20);
-      ctx.stroke();
-
-      // Download
-      const link = document.createElement('a');
-      const name = document.getElementById('playerName').value.trim().replace(/\s+/g,'-').toLowerCase();
-      link.download = `kidskards-${name}-${selectedSport}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast('✅ Card downloaded!');
-    }
-
-    // ── Order modal ───────────────────────────────────────────────────────
-    function openOrderModal() { document.getElementById('orderModal').classList.add('open'); }
-    function closeOrderModal() { document.getElementById('orderModal').classList.remove('open'); }
-    function submitOrder() { closeOrderModal(); showToast('🎉 You\'re on the list! We\'ll notify you at launch.'); }
-
-    // ── Notify me ─────────────────────────────────────────────────────────
-    function notifyMe() {
-      const email = document.getElementById('notifyEmail').value.trim();
-      if (!email || !email.includes('@')) { showToast('📧 Enter a valid email address'); return; }
-      document.getElementById('notifyEmail').value = '';
-      showToast('🎉 You\'re on the list! We\'ll be in touch.');
-    }
-
-    // ── Toast ─────────────────────────────────────────────────────────────
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 3200);
-    }
-
-    // ── Smooth scroll ─────────────────────────────────────────────────────
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        e.preventDefault();
-        const el = document.querySelector(a.getAttribute('href'));
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-
-    // Close modal on overlay click
-    document.getElementById('orderModal').addEventListener('click', function(e) {
-      if (e.target === this) closeOrderModal();
-    });
-  </script>
+  });
+  document.getElementById('orderModal').addEventListener('click', function(e) {
+    if (e.target === this) closeOrderModal();
+  });
+</script>
 </body>
 </html>
